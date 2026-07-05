@@ -1,0 +1,11 @@
+<view class="container">
+  <view class="card">
+    <view class="title">{{item.title}}</view>
+    <view class="info">
+      <text class="time">{{item.create_time}}</text>
+      <text class="publisher">发布人：{{item.publisher}}</text>
+    </view>
+    <view class="content">{{item.content}}</view>
+  </view>
+  <view class="btn" bindtap="gotoBack">返回列表</view>
+</view>

@@ -1,0 +1,78 @@
+<view class="container">
+  <!-- 楼栋号输入 -->
+  <view class="form-item">
+    <view class="label">楼栋号</view>
+    <input 
+      class="input" 
+      placeholder="请输入楼栋号（如12栋702）" 
+      value="{{buildingRoom}}" 
+      bindinput="onBuildingRoomInput"
+    />
+  </view>
+
+  <!-- 账单周期选择 -->
+  <view class="form-item">
+    <view class="label">账单周期</view>
+    <picker 
+      mode="date" 
+      fields="month" 
+      value="{{period}}" 
+      bindchange="onPeriodChange"
+    >
+      <view class="picker">{{period || '请选择周期'}}</view>
+    </picker>
+  </view>
+
+  <!-- 收费类型选择（核心新增） -->
+  <view class="form-item">
+    <view class="label">收费类型</view>
+    <picker 
+      range="{{billTypes}}" 
+      value="{{billTypeIndex}}" 
+      bindchange="onTypeChange"
+    >
+      <view class="picker">{{billTypeIndex >= 0 ? billTypes[billTypeIndex] : '请选择类型'}}</view>
+    </picker>
+  </view>
+
+  <!-- 金额输入 -->
+  <view class="form-item">
+    <view class="label">金额（元）</view>
+    <input 
+      class="input" 
+      type="digit" 
+      placeholder="请输入金额" 
+      value="{{amount}}" 
+      bindinput="onAmountInput"
+    />
+  </view>
+
+  <!-- 截止日期选择 -->
+  <view class="form-item">
+    <view class="label">截止日期</view>
+    <picker 
+      mode="date" 
+      value="{{deadline}}" 
+      bindchange="onDeadlineChange"
+    >
+      <view class="picker">{{deadline || '请选择截止日期'}}</view>
+    </picker>
+  </view>
+
+  <!-- 生成按钮 -->
+  <button 
+    class="generate-btn {{canGenerate ? 'active' : 'disabled'}}" 
+    bindtap="generateBills" 
+    disabled="{{!canGenerate}}"
+  >
+    生成账单
+  </button>
+
+  <!-- 批量生成按钮（预留） -->
+  <button 
+    class="batch-btn" 
+    bindtap="batchGenerateBills"
+  >
+    批量生成账单
+  </button>
+</view>

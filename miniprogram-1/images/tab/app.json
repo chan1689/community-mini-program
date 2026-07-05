@@ -1,0 +1,64 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/register/register",
+    "pages/repair/repair",
+    "pages/repair-detail/repair-detail",
+    "pages/mine/mine",
+    "pages/my-info/my-info",
+    "pages/notice/notice",
+    "pages/notice-detail/notice-detail",
+    "pages/property-repair-handle/property-repair-handle",
+    "pages/pay/pay",
+    "pages/payments/payments",
+    "pages/generate-bills/generate-bills",
+    "pages/complaint/complaint",
+    "pages/property-dashboard/property-dashboard",
+    "pages/property-repair/property-repair",
+    "pages/property-notice/property-notice",
+    "pages/property-complaint/property-complaint",
+    "pages/property-complaint-handle/property-complaint-handle",
+    "pages/property-owner-manage/property-owner-manage"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#2f4154",
+    "navigationBarTitleText": "小区管理系统",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#666",
+    "selectedColor": "#2f4154",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/notice/notice",
+        "text": "公告",
+        "iconPath": "images/notice.png",
+        "selectedIconPath": "images/notice-active.png"
+      },
+      {
+        "pagePath": "pages/repair/repair",
+        "text": "报修",
+        "iconPath": "images/repair.png",
+        "selectedIconPath": "images/repair-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/mine.png",
+        "selectedIconPath": "images/mine-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

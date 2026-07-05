@@ -1,0 +1,59 @@
+<view class="container">
+  <!-- 新增：标签切换栏 -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{activeTab === 0 ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-index="0"
+    >
+      提交投诉
+    </view>
+    <view 
+      class="tab-item {{activeTab === 1 ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-index="1"
+    >
+      投诉记录
+    </view>
+  </view>
+
+  <!-- 提交投诉表单（原有内容） -->
+  <view wx:if="{{activeTab === 0}}">
+    <view class="input">
+      <input placeholder="投诉标题" bindinput="onTitleInput" value="{{title}}" />
+    </view>
+    <view class="input" style="height:200rpx;">
+      <textarea placeholder="投诉详情" bindinput="onContentInput" value="{{content}}" />
+    </view>
+    <view class="input">
+      <input placeholder="联系电话" type="number" bindinput="onPhoneInput" value="{{phone}}" />
+    </view>
+    <view class="btn" bindtap="onSubmit">提交投诉</view>
+  </view>
+
+  <!-- 新增：投诉记录列表 -->
+  <view wx:if="{{activeTab === 1}}">
+    <view wx:if="{{recordList.length === 0}}" class="empty-tip">
+      暂无投诉记录
+    </view>
+    <block wx:else>
+      <block wx:for="{{recordList}}" wx:key="id">
+        <view class="record-card">
+          <view class="record-header">
+            <text class="record-title">{{item.title}}</text>
+            <text class="record-status {{item.status === 0 ? 'pending' : 'done'}}">
+              {{item.status === 0 ? '待处理' : '已处理'}}
+            </text>
+          </view>
+          <text class="record-content">{{item.content}}</text>
+          <view class="record-footer">
+            <text>{{item.create_time}}</text>
+            <text wx:if="{{item.handle_remark}}" class="handle-remark">
+              处理结果：{{item.handle_remark}}
+            </text>
+          </view>
+        </view>
+      </block>
+    </block>
+  </view>
+</view>

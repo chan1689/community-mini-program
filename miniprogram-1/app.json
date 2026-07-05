@@ -1,0 +1,110 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/repair/repair",
+    "pages/repair-detail/repair-detail",
+    "pages/mine/mine",
+    "pages/my-info/my-info",
+    "pages/notice/notice",
+    "pages/notice-detail/notice-detail",
+    "pages/property-repair-handle/property-repair-handle",
+    "pages/payments/payments",
+    "pages/generate-bills/generate-bills",
+    "pages/complaint/complaint",
+    "pages/property-repair/property-repair",
+    "pages/property-notice/property-notice",
+    "pages/property-complaint/property-complaint",
+    "pages/property-complaint-handle/property-complaint-handle",
+    "pages/property-owner-manage/property-owner-manage",
+    "pages/batch-generate/batch-generate",
+    "pages/reset-password/reset-password",
+    "pages/admin-reset-pwd/admin-reset-pwd",
+    "pages/my-family/my-family",
+    "pages/admin-dashboard/admin-dashboard",
+    "pages/admin-user-manage/admin-user-manage",
+    "pages/admin-community-manage/admin-community-manage",
+    "pages/admin-system-setting/admin-system-setting",
+    "pages/community-view/community-view",
+    "pages/admin-repair-stats/admin-repair-stats",
+    "pages/vehicle/vehicle",
+    "pages/property-parking-manage/property-parking-manage",
+    "pages/property-vehicle-check/property-vehicle-check"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#2f4154",
+    "navigationBarTitleText": "小区管理系统",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#666",
+    "selectedColor": "#2f4154",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/notice/notice",
+        "text": "公告",
+        "iconPath": "images/notice.png",
+        "selectedIconPath": "images/notice-active.png"
+      },
+      {
+        "pagePath": "pages/repair/repair",
+        "text": "报修",
+        "iconPath": "images/repair.png",
+        "selectedIconPath": "images/repair-active.png"
+      },
+      {
+        "pagePath": "pages/property-owner-manage/property-owner-manage",
+        "text": "管理",
+        "iconPath": "images/tab/manage.png",
+        "selectedIconPath": "images/tab/manage-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/mine.png",
+        "selectedIconPath": "images/mine-active.png"
+      },
+      {
+        "pagePath": "pages/property-repair/property-repair",
+        "text": "报修",
+        "iconPath": "images/tab/repair.png",
+        "selectedIconPath": "images/tab/repair-active.png"
+      },
+      {
+        "pagePath": "pages/admin-dashboard/admin-dashboard",
+        "text": "数据总览",
+        "iconPath": "images/admin/data.png",
+        "selectedIconPath": "images/admin/data-active.png"
+      },
+      {
+        "pagePath": "pages/admin-user-manage/admin-user-manage",
+        "text": "用户管理",
+        "iconPath": "images/tab/manage.png",
+        "selectedIconPath": "images/tab/manage-active.png"
+      },
+      {
+        "pagePath": "pages/admin-community-manage/admin-community-manage",
+        "text": "小区管理",
+        "iconPath": "images/admin/community.png",
+        "selectedIconPath": "images/admin/community-active.png"
+      },
+      {
+        "pagePath": "pages/admin-system-setting/admin-system-setting",
+        "text": "系统设置",
+        "iconPath": "images/admin/setting.png",
+        "selectedIconPath": "images/admin/setting-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,60 @@
+<view class="container">
+  <!-- 🔍 搜索栏 -->
+  <view class="search-box">
+    <input 
+      class="search-input" 
+      placeholder="搜索工单标题/内容/业主" 
+      value="{{searchKeyword}}"
+      bindinput="onSearchInput"
+    />
+    <view 
+      class="search-clear" 
+      wx:if="{{searchKeyword}}"
+      bindtap="clearSearch"
+    >×</view>
+  </view>
+  <!-- 标签切换栏 -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{activeTab === 0 ? 'active' : ''}}" 
+      bindtap="onChangeTab" 
+      data-index="0"
+    >
+      {{tabs[0]}}
+    </view>
+    <view 
+      class="tab-item {{activeTab === 1 ? 'active' : ''}}" 
+      bindtap="onChangeTab" 
+      data-index="1"
+    >
+      {{tabs[1]}}
+    </view>
+  </view>
+
+  <!-- 空状态提示 -->
+  <view wx:if="{{filteredList.length===0}}" class="empty-tip">
+    {{activeTab === 0 ? '暂无待处理工单' : '暂无工单记录'}}
+  </view>
+
+  <!-- 工单列表 -->
+  <block wx:else>
+    <block wx:for="{{filteredList}}" wx:key="id">
+      <view class="card" bindtap="gotoHandle" data-item="{{item}}">
+        <view class="card-header">
+          <text style="font-weight:bold;">{{item.title}}</text>
+          <text class="status {{item.status==='已完成'?'success':item.status==='处理中'?'processing':'pending'}}">
+            {{item.status}}
+          </text>
+        </view>
+        <text class="content">{{item.content}}</text>
+
+        <view wx:if="{{item.images && item.images.length > 0}}" style="margin-bottom:10rpx;">
+        <image src="{{item.images[0]}}" mode="aspectFill" 
+        class="pic" />
+        </view>
+        
+        <text class="username">业主：{{item.username}} | {{item.create_time}}</text>
+      </view>
+    </block>
+  </block>
+</view>

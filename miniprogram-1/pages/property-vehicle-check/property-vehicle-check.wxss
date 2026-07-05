@@ -1,0 +1,17 @@
+.container { padding: 20rpx; }
+.tab-box { display: flex; background: white; border-radius: 8rpx; margin-bottom: 20rpx; overflow: hidden; }
+.tab-item { flex: 1; text-align: center; padding: 25rpx 0; font-size: 28rpx; color: #666; }
+.tab-item.active { color: #07C160; border-bottom: 4rpx solid #07C160; }
+.audit-item { padding: 30rpx; background: white; border-radius: 8rpx; margin-bottom: 20rpx; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15rpx; }
+.car-number { font-size: 32rpx; font-weight: bold; }
+.status-pending { color: #FF9500; background: #FFF7E8; padding: 4rpx 12rpx; border-radius: 4rpx; font-size: 24rpx; }
+.status-pass { color: #07C160; background: #E8FBF0; padding: 4rpx 12rpx; border-radius: 4rpx; font-size: 24rpx; }
+.status-reject { color: #FF3B30; background: #FFECEC; padding: 4rpx 12rpx; border-radius: 4rpx; font-size: 24rpx; }
+.owner-info { display: flex; flex-direction: column; gap: 8rpx; font-size: 26rpx; color: #666; margin-bottom: 10rpx; }
+.apply-time { font-size: 26rpx; color: #999; margin-bottom: 15rpx; }
+.reject-reason { font-size: 26rpx; color: #FF3B30; margin-bottom: 20rpx; }
+.action-box { display: flex; gap: 20rpx; justify-content: flex-end; }
+.reject-btn { background: #FF3B30; color: white; font-size: 26rpx; border-radius: 6rpx; padding: 10rpx 25rpx; }
+.pass-btn { background: #07C160; color: white; font-size: 26rpx; border-radius: 6rpx; padding: 10rpx 25rpx; }
+.empty { text-align: center; padding: 100rpx 0; color: #999; font-size: 28rpx; }

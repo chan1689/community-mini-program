@@ -1,0 +1,167 @@
+/* 页面容器 */
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 卡片样式 */
+.card {
+  background: #fff;
+  border-radius: 8rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 信息行样式 */
+.info-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+/* 标签文字样式 */
+.info-row text:first-child {
+  color: #999;
+  width: 130rpx;
+  flex-shrink: 0;
+}
+
+/* 内容文字样式 */
+.info-row text:last-child {
+  color: #333;
+  flex: 1;
+}
+
+/* 状态文字样式（纯文字，无颜色区分） */
+.status {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+/* 处理备注区域 */
+.handle-remark {
+  width: 100%;
+}
+
+.handle-remark text {
+  display: block;
+  color: #999;
+  font-size: 26rpx;
+  margin-bottom: 12rpx;
+}
+
+.handle-remark textarea {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 16rpx;
+  border: 1rpx solid #e5e5e5;
+  border-radius: 6rpx;
+  font-size: 26rpx;
+  color: #333;
+  box-sizing: border-box;
+  background-color: #fafafa;
+}
+
+/* 确认按钮样式 */
+.btn {
+  width: 100%;
+  height: 90rpx;
+  line-height: 50rpx;
+  background-color: #409eff;
+  color: #fff;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  text-align: center;
+  border: none;
+  margin-top: 20rpx;
+}
+
+/* 按钮禁用状态 */
+.btn:disabled {
+  background-color: #c6e2ff;
+  color: #fff;
+}
+
+.image-section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+.image-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+.image-item {
+  width: 150rpx;
+  height: 150rpx;
+  position: relative; /* 关键：为子元素提供定位基准 */
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+.preview-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 8rpx;
+}
+
+.remark-display {
+  margin-top: 15rpx;
+  padding: 20rpx;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  color: #333;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.image-upload {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+  margin-top: 15rpx;
+}
+
+/* 上传按钮 */
+.upload-item {
+  width: 120rpx;
+  height: 120rpx;
+  border: 1px dashed #ccc;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: #999;
+}
+
+.delete-btn {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  width: 30rpx;
+  height: 30rpx;
+  background: #ff4444;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+  z-index: 10;
+  pointer-events: auto;
+}

@@ -1,0 +1,88 @@
+<wxs module="numberFixed">
+  module.exports = function(num) {
+    return Math.round(num); // 四舍五入取整
+  }
+</wxs>
+<view class="page-container">
+  <!-- 页面标题 -->
+  <view class="page-title">报修数据统计</view>
+
+  <!-- 1. 整体概况卡片 -->
+  <view class="overview-card">
+    <view class="overview-item">
+      <text class="num">{{stats.total}}</text>
+      <text class="label">报修总数</text>
+    </view>
+    <view class="overview-item">
+      <text class="num">{{stats.completed}}</text>
+      <text class="label">已完成</text>
+    </view>
+    <view class="overview-item">
+      <text class="num">{{stats.pending}}</text>
+      <text class="label">待处理</text>
+    </view>
+    <view class="overview-item">
+      <text class="num">{{stats.overdue}}</text>
+      <text class="label">逾期未处理</text>
+    </view>
+    <view class="overview-item">
+      <text class="num">{{stats.avg_process_hours}}</text>
+      <text class="label">平均处理时长(h)</text>
+    </view>
+  </view>
+
+  <!-- 2. 报修状态分布（模拟饼图） -->
+  <view class="chart-section">
+    <view class="section-title">报修状态分布</view>
+    <view class="pie-chart">
+      <block wx:if="{{stats.total === 0}}">
+        <view class="pie-empty">暂无报修数据</view>
+      </block>
+      <block wx:else>
+        <!-- 移除色块内的文字，仅保留百分比（或直接删除text标签，只留色块） -->
+        <view class="pie-segment completed" style="width: {{statusChart.completed}}%"></view>
+        <view class="pie-segment processing" style="width: {{statusChart.processing}}%"></view>
+        <view class="pie-segment pending" style="width: {{statusChart.pending}}%"></view>
+      </block>
+    </view>
+    <!-- 状态-颜色说明栏 -->
+  <view class="status-legend" style="display: flex; justify-content: flex-start; align-items: center; margin-top: 15rpx; padding-left: 10rpx;">
+    <view class="legend-item">
+      <view class="legend-color completed"></view>
+      <text class="legend-text">已完成</text>
+    </view>
+    <view class="legend-item">
+      <view class="legend-color processing"></view>
+      <text class="legend-text">处理中</text>
+    </view>
+    <view class="legend-item">
+      <view class="legend-color pending"></view>
+      <text class="legend-text">待处理</text>
+    </view>
+  </view>
+  </view>
+
+  <!-- 3. 月度报修趋势（模拟折线图） -->
+  <view class="chart-section">
+    <view class="section-title">近6个月报修趋势</view>
+    <view class="trend-chart">
+      <view wx:for="{{trendData}}" wx:key="month" class="trend-item">
+        <text class="trend-month">{{item.month}}月</text>
+        <view class="trend-bar" style="height: {{item.count * 15}}rpx; background: #2c3e50;"></view>
+        <text class="trend-count">{{item.count}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. 报修类型分布（模拟柱状图） -->
+  <view class="chart-section">
+    <view class="section-title">报修类型分布</view>
+    <view class="type-chart">
+      <view wx:for="{{typeData}}" wx:key="type" class="type-item">
+        <text class="type-name">{{item.title}}</text>
+        <view class="type-bar" style="width: {{item.count * 20}}rpx; background: #3498db;"></view>
+        <text class="type-count">{{item.count}} 单</text>
+      </view>
+    </view>
+  </view>
+</view>

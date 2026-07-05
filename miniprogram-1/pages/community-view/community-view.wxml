@@ -1,0 +1,35 @@
+<view class="page-container">
+  <view class="page-title">小区信息</view>
+  
+  <view class="info-card">
+    <view class="info-item">
+      <text class="info-label">小区名称：</text>
+      <text class="info-value">{{communityInfo.name}}</text>
+    </view>
+    
+    <view class="info-item">
+      <text class="info-label">小区地址：</text>
+      <text class="info-value">{{communityInfo.address}}</text>
+    </view>
+    
+    <view class="info-item">
+      <text class="info-label">联系电话：</text>
+      <text class="info-value">{{communityInfo.phone || '暂无'}}</text>
+    </view>
+    
+    <view class="info-item">
+      <text class="info-label">物业公司：</text>
+      <text class="info-value">{{communityInfo.property_company || '暂无'}}</text>
+    </view>
+    
+    <view class="info-item">
+      <text class="info-label">成立时间：</text>
+      <text class="info-value">{{communityInfo.establish_time || '暂无'}}</text>
+    </view>
+    
+    <view class="info-item">
+      <text class="info-label">小区简介：</text>
+      <text class="info-value">{{communityInfo.description || '暂无'}}</text>
+    </view>
+  </view>
+</view>

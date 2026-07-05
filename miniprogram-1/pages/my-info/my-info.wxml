@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="form">
+    <view class="form-item">
+      <text class="label">用户名</text>
+      <input class="input" placeholder="请输入用户名" value="{{userInfo.username}}" bindinput="onNameInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">电话号码</text>
+      <input class="input" placeholder="请输入电话号码" value="{{userInfo.phone}}" bindinput="onPhoneInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">密码</text>
+      <input class="input" type="password" placeholder="请输入密码" value="{{userInfo.password}}" bindinput="onPasswordInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">楼栋号</text>
+      <input class="input" placeholder="请输入楼栋号,如 12栋" value="{{userInfo.building}}" bindinput="onBuildingInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">房间号</text>
+      <input class="input" placeholder="请输入房屋号，如 702 " value="{{userInfo.room}}" bindinput="onRoomInput" />
+    </view>
+
+    
+  </view>
+
+  <button class="btn btn-confirm" bindtap="saveInfo">保存信息</button>
+</view>

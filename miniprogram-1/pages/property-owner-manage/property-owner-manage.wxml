@@ -1,0 +1,155 @@
+<view class="container">
+  <view class="header">
+    <text class="title">业主管理</text>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <input 
+      placeholder="请输入姓名/手机号/房号搜索" 
+      value="{{searchKey}}" 
+      bindinput="onSearchInput"
+      class="search-input"
+    />
+    <button bindtap="handleSearch" class="btn-search">搜索</button>
+  </view>
+  <!-- 筛选栏（楼栋） -->
+  <view class="filter-bar">
+    <picker value="{{buildingIndex}}" range="{{buildingList}}" bindchange="onBuildingChange">
+      <view class="filter-item">{{buildingList[buildingIndex]}}</view>
+    </picker>
+  </view>
+  <!-- 业主列表 -->
+  <view class="owner-list">
+    <view class="owner-item" wx:for="{{ownerList}}" wx:key="id" bindtap="showOwnerDetail" data-id="{{item.id}}">
+      <view class="owner-info">
+        <view class="owner-name">{{item.username || '未命名'}}</view>
+        <view class="owner-address">
+          {{ item.formattedAddress }} | {{item.phone || '无电话'}}
+        </view>
+      </view>
+      <view class="owner-tag" wx:if="{{item.pending_bill_count > 0}}">
+        待缴账单{{item.pending_bill_count}}笔
+      </view>
+      <!-- 新增：无待缴账单时显示灰色标签（可选） -->
+      <view class="owner-tag-empty" wx:else>
+        暂无待缴账单
+      </view>
+    </view>
+  </view>
+
+  <view class="pagination" wx:if="{{totalPage > 1}}">
+    <button bindtap="handlePrev" disabled="{{currentPage === 1}}" class="btn-page">上一页</button>
+    <text>{{currentPage}} / {{totalPage}}</text>
+    <button bindtap="handleNext" disabled="{{currentPage === totalPage}}" class="btn-page">下一页</button>
+  </view>
+
+  <!-- 业主详情弹窗 -->
+  <view class="modal" wx:if="{{showDetailModal}}">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">业主详情</text>
+        <button class="btn-edit" bindtap="showEditModal">编辑信息</button>
+      </view>
+
+      <!-- 基础信息 -->
+      <scroll-view class="modal-scroll" scroll-y="true">
+      <view class="detail-section">
+        <text class="section-title">基础信息</text>
+        <view class="detail-item">
+          <text class="label">姓名：</text>
+          <text class="value">{{currentOwner.user.username}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="label">电话：</text>
+          <text class="value">{{currentOwner.user.phone}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="label">地址：</text>
+          <text class="value">{{ formattedAddress }}</text>
+        </view>
+      </view>
+
+      <!-- 账单记录 -->
+      <view class="detail-section">
+        <text class="section-title">账单记录</text>
+        <view class="empty" wx:if="{{currentOwner.bills.length === 0}}">暂无账单</view>
+        <view class="bill-item" wx:for="{{currentOwner.bills}}" wx:key="id">
+          <view class="bill-type">{{item.type}}</view>
+          <view class="bill-amount">¥{{item.amount}}</view>
+          <view class="bill-status" style="color: {{item.status === 0 ? '#e74c3c' : '#2ecc71'}}">
+            {{item.status === 0 ? '待缴' : '已缴'}}
+          </view>
+        </view>
+      </view>
+
+      <!-- 报修记录 -->
+      <view class="detail-section">
+        <text class="section-title">报修记录</text>
+        <view class="empty" wx:if="{{currentOwner.repairs.length === 0}}">暂无报修</view>
+        <view class="repair-item" wx:for="{{currentOwner.repairs}}" wx:key="id">
+          <view class="repair-type">{{item.title}}</view>
+          <view class="repair-status">
+            {{item.status === 0 ? '待处理' : item.status === 1 ? '处理中' : '已完成'}}
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+      <view class="modal-footer">
+        <button class="btn-close" bindtap="closeDetailModal">关闭</button>
+      </view>
+    </view>
+  </view>
+
+
+  <!-- 编辑业主信息弹窗 -->
+  <view class="modal" wx:if="{{showEditModal}}">
+    <view class="modal-content edit-modal">
+      <view class="modal-title">编辑业主信息</view>
+      
+      <view class="form-list">
+        <!-- 电话 -->
+        <view class="form-item">
+          <text class="form-label">电话</text>
+          <input 
+            class="form-input" 
+            placeholder="请输入电话" 
+            value="{{editForm.phone}}" 
+            bindinput="onInputChange" 
+            data-field="phone" 
+          />
+        </view>
+
+        <!-- 楼栋 -->
+        <view class="form-item">
+          <text class="form-label">楼栋</text>
+          <input 
+            class="form-input" 
+            placeholder="请输入楼栋" 
+            value="{{editForm.building}}" 
+            bindinput="onInputChange" 
+            data-field="building" 
+          />
+        </view>
+
+        <!-- 房号 -->
+        <view class="form-item">
+          <text class="form-label">房号</text>
+          <input 
+            class="form-input" 
+            placeholder="请输入房号" 
+            value="{{editForm.room}}" 
+            bindinput="onInputChange" 
+            data-field="room" 
+          />
+        </view>
+      </view>
+
+      <!-- 按钮组 -->
+      <view class="form-actions">
+        <button class="btn btn-cancel" bindtap="closeEditModal">取消</button>
+        <button class="btn btn-save" bindtap="confirmEdit">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

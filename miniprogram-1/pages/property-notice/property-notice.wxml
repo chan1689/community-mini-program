@@ -1,0 +1,38 @@
+<view class="container">
+  <!-- 公告编辑区域 -->
+  <view class="editor-section">
+    <view class="input">
+      <input placeholder="公告标题" bindinput="onTitleInput" value="{{formData.title}}" />
+    </view>
+    <view class="input" style="height:300rpx;">
+      <textarea placeholder="公告内容" bindinput="onContentInput" value="{{formData.content}}" />
+    </view>
+    <view class="btn-group">
+      <view class="btn cancel" bindtap="onCancel">取消</view>
+      <view class="btn publish" bindtap="onPublish">
+        {{formData.id ? '更新公告' : '发布公告'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 公告列表区域 -->
+  <view class="list-section">
+    <view class="section-title">已发布公告</view>
+    <view wx:if="{{list.length === 0}}" class="empty-tip">
+      <text>暂无已发布公告</text>
+    </view>
+    <view wx:else class="notice-list">
+      <view class="notice-item" wx:for="{{list}}" wx:key="id">
+        <view class="notice-header">
+          <view class="notice-title">{{item.title}}</view>
+          <view class="notice-time">{{item.create_time}}</view>
+        </view>
+        <view class="notice-content">{{item.content}}</view>
+        <view class="notice-actions">
+          <view class="action-btn edit" bindtap="onEdit" data-item="{{item}}">编辑</view>
+          <view class="action-btn delete" bindtap="onDelete" data-id="{{item.id}}">删除</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

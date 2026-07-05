@@ -1,0 +1,63 @@
+<view class="container" style="padding-top: 100rpx;">
+  <view class="welcome-title">
+    <text>欢迎来到小区日常生活管理系统</text>
+  </view>
+  <!-- 引导文案：突出微信登录 -->
+  <view class="guide-tip">
+    <text>✨ 推荐使用微信快捷登录，更安全便捷</text>
+  </view>
+
+  <!-- 微信快捷登录按钮（放在最上方，更醒目） -->
+  <button class="btn btn-wechat" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+    <image class="wechat-icon" src="/images/default-avatar.png" />
+    微信快捷登录
+  </button>
+
+  <view class="divider">
+    <text>其他登录方式</text>
+  </view>
+
+  <!-- 手机号密码登录入口（改为按钮，点击弹窗） -->
+  <view class="phone-login-entry" bindtap="showPhoneLoginModal">
+    <text>已有账号？点击使用手机号密码登录</text>
+  </view>
+
+  <!-- 忘记密码入口 -->
+  <view class="reset" bindtap="onResetPwd">忘记密码？</view>
+
+  <!-- 申请获取头像昵称+手机号的弹窗（图二改造） -->
+  <view class="modal" wx:if="{{showAuthModal}}">
+    <view class="modal-content">
+      <view class="modal-header">申请获取您的信息</view>
+      <view class="info-row">
+        <text class="label">头像:</text>
+        <image class="avatar-preview" src="{{tempAvatar || '/images/default-avatar.png'}}" />
+      </view>
+      <view class="info-row">
+        <text class="label">昵称:</text>
+        <input class="nickname-input" placeholder="请输入昵称" value="{{tempNickname}}" bindinput="onNicknameInput" type="nickname"/>
+      </view>
+      <view class="modal-buttons">
+        <button class="btn btn-cancel" bindtap="hideAuthModal">拒绝</button>
+        <button class="btn btn-confirm" bindtap="confirmAuth">允许</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 手机号密码登录弹窗 -->
+  <view class="modal" wx:if="{{showPhoneLoginModal}}">
+    <view class="modal-content phone-login-modal">
+      <view class="modal-header">手机号密码登录</view>
+      <view class="input">
+        <input placeholder="请输入手机号" type="number" bindinput="onPhoneInput" value="{{phone}}" />
+      </view>
+      <view class="input">
+        <input placeholder="请输入密码" password bindinput="onPwdInput" value="{{password}}" />
+      </view>
+      <view class="modal-buttons">
+        <button class="btn btn-cancel" bindtap="hidePhoneLoginModal">取消</button>
+        <button class="btn btn-confirm" bindtap="onLogin">登录</button>
+      </view>
+    </view>
+  </view>
+</view>

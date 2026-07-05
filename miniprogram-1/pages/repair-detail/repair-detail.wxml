@@ -1,0 +1,77 @@
+<view class="container">
+  <view class="detail-card">
+    <!-- 基本信息区 -->
+    <view class="info-group">
+      <view class="info-item">
+        <text class="label">工单标题</text>
+        <text class="value">{{detail.title}}</text>
+      </view>
+      <view class="info-item content-item">
+        <text class="label">报修内容</text>
+        <text class="value">{{detail.content}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">提交时间</text>
+        <text class="value">{{detail.create_time}}</text>
+      </view>
+    </view>
+
+    <!-- 报修图片区 -->
+    <view class="image-section" wx:if="{{detail.images && detail.images.length > 0}}">
+      <text class="section-title">报修图片</text>
+      <view class="image-list">
+        <view 
+          class="image-item" 
+          wx:for="{{detail.images}}" 
+          wx:key="index"
+          bindtap="previewImage" 
+          data-url="{{item}}"
+          data-type="repair"
+        >
+          <image src="{{item}}" mode="aspectFill" class="preview-img" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 状态区 -->
+    <view class="status-section">
+      <view class="info-item">
+        <text class="label">当前状态</text>
+        <text class="value status {{detail.status==='已完成'?'success':detail.status==='处理中'?'processing':'pending'}}">
+          {{detail.status}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 处理信息区 -->
+    <view class="handle-section" wx:if="{{detail.handle_remark || (detail.handle_images && detail.handle_images.length > 0)}}">
+      <view class="handle-header">处理信息</view>
+      
+      <view class="info-row" wx:if="{{detail.handle_remark}}">
+        <text class="label">处理时间</text>
+        <text class="remark">{{detail.update_time}}</text>
+      </view>
+
+      <view class="info-row" wx:if="{{detail.handle_remark}}">
+        <text class="label">处理备注</text>
+        <text class="remark">{{detail.handle_remark}}</text>
+      </view>
+
+      <view class="image-section" wx:if="{{detail.handle_images && detail.handle_images.length > 0}}">
+        <text class="section-title">处理图片</text>
+        <view class="image-list">
+          <view 
+            class="image-item" 
+            wx:for="{{detail.handle_images}}" 
+            wx:key="index"
+            bindtap="previewImage" 
+            data-url="{{item}}"
+            data-type="handle"
+          >
+            <image src="{{item}}" mode="aspectFill" class="preview-img" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

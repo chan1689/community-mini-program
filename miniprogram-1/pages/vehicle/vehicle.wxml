@@ -1,0 +1,139 @@
+<view class="container">
+  <!-- ========== 顶部Tab切换栏 ========== -->
+  <view class="tab-box">
+    <view 
+      class="tab-item {{currentTab === 0 ? 'active' : ''}}" 
+      bindtap="onTabChange" 
+      data-tab="0"
+    >我的车辆</view>
+    <view 
+      class="tab-item {{currentTab === 1 ? 'active' : ''}}" 
+      bindtap="onTabChange" 
+      data-tab="1"
+    >停车缴费</view>
+    <view 
+      class="tab-item {{currentTab === 2 ? 'active' : ''}}" 
+      bindtap="onTabChange" 
+      data-tab="2"
+    >停车记录</view>
+  </view>
+
+  <!-- ========== 内容区域：我的车辆（Tab0） ========== -->
+  <view class="tab-content" wx:if="{{currentTab === 0}}">
+    <!-- 新增按钮 -->
+    <view class="header">
+      <button class="add-btn" bindtap="openAddModal">+ 新增车辆绑定</button>
+    </view>
+
+    <!-- 车辆列表 -->
+    <view class="vehicle-list">
+      <view wx:for="{{vehicleList}}" wx:key="id" class="vehicle-item">
+        <view class="car-info">
+          <text class="car-number">{{item.car_number}}</text>
+          <view class="status">
+            <text wx:if="{{item.status === 0}}" class="status-pending">待审核</text>
+            <text wx:elif="{{item.status === 1}}" class="status-pass">审核通过</text>
+            <text wx:elif="{{item.status === 2}}" class="status-reject">已驳回</text>
+          </view>
+        </view>
+        <view wx:if="{{item.status === 2}}" class="reject-reason">驳回原因：{{item.reject_reason}}</view>
+        <view class="action">
+          <button wx:if="{{item.status === 1}}" class="unbind-btn" bindtap="unbindVehicle" data-id="{{item.id}}">解绑</button>
+          <button wx:else disabled class="disabled-btn">不可操作</button>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:if="{{vehicleList.length === 0 && !isLoading}}" class="empty">
+        <text>暂无绑定车辆，点击上方按钮新增</text>
+      </view>
+    </view>
+
+    <!-- 新增车辆绑定弹窗 -->
+    <view class="modal-mask" wx:if="{{showAddModal}}" bindtap="closeAddModal"></view>
+    <view class="modal-content" wx:if="{{showAddModal}}">
+      <view class="modal-header">
+        <text class="modal-title">新增车辆绑定</text>
+        <view class="close-icon" bindtap="closeAddModal">×</view>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="label">车牌号</text>
+          <input 
+            class="input" 
+            placeholder="请输入车牌号（如粤A12345）" 
+            value="{{carNumber}}"
+            bindinput="onCarNumberInput"
+            maxlength="10"
+          />
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="closeAddModal">取消</button>
+        <button class="confirm-btn" bindtap="submitBind">提交绑定申请</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 内容区域：停车缴费（Tab1） ========== -->
+  <view class="tab-content" wx:if="{{currentTab === 1}}">
+    <!-- 搜索区域 -->
+    <view class="search-box">
+      <input 
+        class="search-input" 
+        placeholder="请输入车牌号查询" 
+        value="{{payCarNumber}}"
+        bindinput="onPayCarInput"
+      />
+      <button class="search-btn" bindtap="searchUnpaid">查询</button>
+    </view>
+
+    <!-- 待缴费列表 -->
+    <view class="pay-list" wx:if="{{isSearch}}">
+      <view wx:for="{{unpaidList}}" wx:key="id" class="pay-item">
+        <view class="car-info">
+          <text class="car-number">{{item.car_number}}</text>
+          <text class="fee">¥{{item.total_fee}}</text>
+        </view>
+        <view class="time-info">
+          <text>入场：{{item.enter_time}}</text>
+          <text wx:if="{{item.exit_time}}">离场：{{item.exit_time}}</text>
+        </view>
+        <view class="duration">停车时长：{{item.park_duration}}分钟</view>
+        <button class="pay-btn" bindtap="payFee" data-id="{{item.id}}" data-fee="{{item.total_fee}}">立即支付</button>
+      </view>
+
+      <view wx:if="{{unpaidList.length === 0}}" class="empty">
+        <text>该车辆暂无待缴费记录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 内容区域：停车记录（Tab2） ========== -->
+  <view class="tab-content" wx:if="{{currentTab === 2}}">
+    <view class="record-list">
+      <view wx:for="{{recordList}}" wx:key="id" class="record-item">
+        <view class="header">
+          <text class="car-number">{{item.car_number}}</text>
+          <view class="status">
+            <text wx:if="{{item.pay_status === 0}}" class="status-unpay">待支付</text>
+            <text wx:elif="{{item.pay_status === 1}}" class="status-paid">已支付</text>
+            <text wx:elif="{{item.pay_status === 2}}" class="status-free">免费放行</text>
+          </view>
+        </view>
+        <view class="time-info">
+          <text>入场：{{item.enter_time}}</text>
+          <text wx:if="{{item.exit_time}}">离场：{{item.exit_time}}</text>
+        </view>
+        <view class="fee-info">
+          <text>停车时长：{{item.park_duration}}分钟</text>
+          <text wx:if="{{item.total_fee > 0}}">费用：¥{{item.total_fee}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{recordList.length === 0 && !isLoadingRecord}}" class="empty">
+        <text>暂无停车记录</text>
+      </view>
+    </view>
+  </view>
+</view>

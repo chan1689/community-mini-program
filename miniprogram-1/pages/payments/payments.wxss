@@ -1,0 +1,135 @@
+.container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 顶部标签栏样式 */
+.tab-bar {
+  display: flex;
+  background-color: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+}
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 32rpx;
+  color: #666666;
+  position: relative;
+}
+.tab-item.active {
+  color: #f4333c;
+  font-weight: 600;
+}
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 6rpx;
+  background-color: #f4333c;
+  border-radius: 3rpx;
+}
+
+/* 账单区域样式 */
+.bill-section {
+  padding: 20rpx;
+}
+.bill-item {
+  background-color: #ffffff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  flex-direction: column;
+}
+.bill-info {
+  margin-bottom: 20rpx;
+}
+.bill-type {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 10rpx;
+}
+.bill-period {
+  font-size: 26rpx;
+  color: #999999;
+}
+.bill-amount {
+  font-size: 32rpx;
+  color: #f4333c;
+  font-weight: 600;
+  text-align: right;
+  margin-bottom: 20rpx;
+}
+.pay-btn {
+  background-color: #f4333c;
+  color: #ffffff;
+  border: none;
+  border-radius: 8rpx;
+  padding: 20rpx 0;
+  font-size: 30rpx;
+}
+/* 已缴账单样式 */
+.bill-item.paid .bill-amount {
+  color: #666666;
+}
+.bill-status {
+  text-align: right;
+  font-size: 28rpx;
+  color: #999999;
+}
+/* 空状态提示 */
+.empty-tip {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999999;
+  font-size: 28rpx;
+}
+
+.family-card {
+  background-color: #ffffff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+.family-title {
+  display: flex;
+  justify-content: space-between;
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+}
+.building-no {
+  color: #f4333c;
+  font-size: 28rpx;
+}
+.family-info {
+  font-size: 28rpx;
+  color: #666;
+}
+.member-list {
+  margin-top: 10rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+.member-list text {
+  background-color: #f5f5f5;
+  padding: 5rpx 15rpx;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+}
+/* 账单提示文字 */
+.bill-tip {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+/* 缴费人信息 */
+.bill-payer {
+  font-size: 26rpx;
+  color: #666;
+  margin-top: 10rpx;
+}

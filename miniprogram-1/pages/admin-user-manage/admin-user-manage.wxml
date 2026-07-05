@@ -1,0 +1,107 @@
+<view class="container">
+  <view class="header">
+    <text class="title">用户账号管理</text>
+  </view>
+
+  <!-- 搜索+筛选栏 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <input placeholder="请输入姓名/手机号/房号搜索" value="{{searchKey}}" bindinput="onSearchInput" />
+      <button class="search-btn" bindtap="handleSearch">搜索</button>
+    </view>
+    <view class="filter-row">
+      <picker value="{{buildingIndex}}" range="{{buildingList}}" bindchange="onBuildingChange">
+        <view class="picker-item">{{buildingList[buildingIndex]}}</view>
+      </picker>
+      <picker value="{{roleFilterIndex}}" range="{{roleFilterOptions}}" bindchange="onRoleFilterChange">
+        <view class="picker-item">{{roleFilterOptions[roleFilterIndex]}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 用户列表 -->
+  <view class="user-list">
+    <view class="user-item" wx:for="{{userList}}" wx:key="id">
+      <view class="user-info">
+        <view class="user-name">{{item.username || '未设置昵称'}}</view>
+        <view class="user-role" style="color: {{item.role === 'admin' ? '#e74c3c' : item.role === 'property' ? '#3498db' : '#2ecc71'}}">
+          {{item.role === 'owner' ? '业主' : item.role === 'property' ? '物业' : '管理员'}}
+        </view>
+        <view class="user-desc">
+        手机号：{{item.phone}} | 楼栋：{{item.building || '-'}} | 房号：{{item.room || '-'}}
+        </view>
+        <view class="user-actions">
+          <button class="btn-edit" bindtap="handleEdit" data-id="{{item.id}}">编辑</button>
+          <button class="btn-reset" bindtap="handleResetPwd" data-id="{{item.id}}">重置密码</button>
+          <button class="btn-delete" bindtap="handleDelete" data-id="{{item.id}}">删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分页控件 -->
+  <view class="pagination" wx:if="{{totalPage > 1}}">
+    <view class="pagination-info">
+      共 {{totalCount}} 条数据，第 {{currentPage}}/{{totalPage}} 页
+    </view>
+    <view class="pagination-buttons">
+      <button class="page-btn" bindtap="handlePrev" disabled="{{currentPage === 1}}">
+        上一页
+      </button>
+      <button class="page-btn" bindtap="handleNext" disabled="{{currentPage === totalPage}}">
+        下一页
+      </button>
+    </view>
+  </view>
+
+  <!-- 空数据提示 -->
+  <view class="empty" wx:if="{{userList.length === 0}}">
+    暂无符合条件的用户
+  </view>
+
+  <!-- 编辑用户弹窗 -->
+  <view class="modal" wx:if="{{showEditModal}}">
+    <view class="modal-content">
+      <view class="modal-title">编辑用户</view>
+      <view class="form-item">
+        <text>昵称：</text>
+        <input placeholder="请输入昵称" value="{{editForm.username}}" bindinput="onInputEdit" data-field="username" />
+      </view>
+      <view class="form-item">
+        <text>楼栋：</text>
+        <input placeholder="请输入楼栋" value="{{editForm.building}}" bindinput="onInputEdit" data-field="building" />
+      </view>
+      <view class="form-item">
+        <text>房号：</text>
+        <input placeholder="请输入房号" value="{{editForm.room}}" bindinput="onInputEdit" data-field="room" />
+      </view>
+      <view class="form-item">
+        <text>角色：</text>
+        <picker value="{{editForm.roleIndex}}" range="{{editRoleOptions}}" bindchange="onRoleChangeEdit">
+          <view class="picker">{{editRoleOptions[editForm.roleIndex]}}</view>
+        </picker>
+      </view>
+      <view class="form-item" wx:if="{{editForm.role === 'owner'}}">
+        <text>分配物业：</text>
+        <picker value="{{editForm.propertyIndex}}" range="{{propertyList}}" bindchange="onPropertyChangeEdit">
+          <view class="picker">{{propertyList[editForm.propertyIndex]}}</view>
+        </picker>
+      </view>
+      <!-- 新增：账号状态开关 -->
+      <view class="form-item">
+        <label>账号状态：</label>
+        <switch 
+          bindchange="onStatusChange"
+          checked="{{editForm.status === 1}}" 
+          color="#07C160"
+        />
+        <text wx:if="{{editForm.role === 'admin'}}" style="margin-left: 20rpx; color: #999;">管理员账号不可禁用</text>
+        <text wx:else style="margin-left: 20rpx;">{{editForm.status === 1 ? '启用' : '禁用'}}</text>
+      </view>
+      <view class="modal-actions">
+        <button class="btn-cancel" bindtap="closeEditModal">取消</button>
+        <button class="btn-confirm" bindtap="confirmEdit">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,80 @@
+<view class="container">
+  <!-- 批量表单区域 -->
+  <view class="batch-form">
+    <!-- 公共参数（批量账单共享） -->
+    <view class="form-item">
+      <view class="label">账单周期</view>
+      <picker 
+        mode="date" 
+        fields="month" 
+        value="{{period}}" 
+        bindchange="onPeriodChange"
+      >
+        <view class="picker">{{period || '请选择周期'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <view class="label">收费类型</view>
+      <picker 
+        range="{{billTypes}}" 
+        value="{{billTypeIndex}}" 
+        bindchange="onTypeChange"
+      >
+        <view class="picker">{{billTypeIndex >= 0 ? billTypes[billTypeIndex] : '请选择类型'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <view class="label">金额（元）</view>
+      <input 
+        class="input" 
+        type="digit" 
+        placeholder="请输入金额" 
+        value="{{amount}}" 
+        bindinput="onAmountInput"
+      />
+    </view>
+    <view class="form-item">
+      <view class="label">截止日期</view>
+      <picker 
+        mode="date" 
+        value="{{deadline}}" 
+        bindchange="onDeadlineChange"
+      >
+        <view class="picker">{{deadline || '请选择截止日期'}}</view>
+      </picker>
+    </view>
+
+    <!-- 楼栋号列表（批量生成的楼栋） -->
+    <view class="form-item">
+      <view class="label">楼栋号列表</view>
+      <textarea 
+        class="textarea" 
+        placeholder="请输入楼栋号，一行一个（如：12栋702）" 
+        value="{{buildingList}}" 
+        bindinput="onBuildingListInput"
+      />
+    </view>
+  </view>
+
+  <!-- 生成按钮 -->
+  <button 
+    class="generate-btn {{canGenerate ? 'active' : 'disabled'}}" 
+    bindtap="batchGenerateBills" 
+    disabled="{{!canGenerate}}"
+  >
+    批量生成账单
+  </button>
+
+  <!-- 结果展示区域 -->
+  <view class="result-area" wx:if="{{showResult}}">
+    <view class="result-title">批量生成结果</view>
+    <view class="success-title">成功生成（{{successList.length}}条）</view>
+    <view class="success-list" wx:for="{{successList}}" wx:key="billId">
+      {{item.building_room}}（{{item.type}}）
+    </view>
+    <view class="fail-title">生成失败（{{failList.length}}条）</view>
+    <view class="fail-list" wx:for="{{failList}}" wx:key="index">
+      {{item.building_room}}：{{item.reason}}
+    </view>
+  </view>
+</view>

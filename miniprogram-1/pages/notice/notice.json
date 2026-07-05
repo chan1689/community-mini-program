@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "小区公告",
+  "usingComponents": {},
+  "enablePullDownRefresh": true, 
+  "backgroundTextStyle": "dark",
+  "onReachBottomDistance": 50    
+}

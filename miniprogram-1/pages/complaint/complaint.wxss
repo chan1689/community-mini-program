@@ -1,0 +1,71 @@
+/* 标签切换栏 */
+.tab-bar {
+  display: flex;
+  margin-bottom: 20rpx;
+  background: #f8f8f8;
+  border-radius: 10rpx;
+  padding: 4rpx;
+}
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+.tab-item.active {
+  background: #07c160;
+  color: #fff;
+}
+
+/* 投诉记录卡片 */
+.record-card {
+  background: #fff;
+  border-radius: 10rpx;
+  padding: 20rpx;
+  margin-bottom: 15rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+}
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+.record-title {
+  font-weight: bold;
+  font-size: 30rpx;
+}
+.record-status {
+  font-size: 24rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 10rpx;
+}
+.record-status.pending {
+  background: #fff2f0;
+  color: #ff4d4f;
+}
+.record-status.done {
+  background: #f6ffed;
+  color: #52c41a;
+}
+.record-content {
+  color: #666;
+  font-size: 28rpx;
+  line-height: 1.5;
+  margin-bottom: 10rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.record-footer {
+  color: #999;
+  font-size: 24rpx;
+}
+.handle-remark {
+  display: block;
+  margin-top: 6rpx;
+  color: #07c160;
+}

@@ -1,0 +1,35 @@
+<view class="container">
+  <!-- 顶部标题栏 -->
+  <view class="header-card">
+    <view class="title">我的家庭</view>
+    <view class="subtitle">{{buildingRoom}}</view>
+  </view>
+
+  <!-- 家庭成员列表 -->
+  <view class="family-list">
+    <view class="family-item" wx:for="{{familyList}}" wx:key="id">
+      <view class="avatar">
+        <image 
+          src="{{item.avatar || '/images/default-avatar.png'}}" 
+          mode="aspectFill"
+          class="avatar-img"
+          binderror="handleAvatarError"
+          data-index="{{index}}"
+        />
+      </view>
+      <view class="info">
+        <view class="name">{{item.username || '未设置姓名'}}</view>
+        <view class="phone">{{item.phone}}</view>
+      </view>
+      <view class="role-tag {{item.role === 'owner' ? 'owner' : 'member'}}">
+        {{item.role === 'owner' ? '业主' : '家庭成员'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{familyList.length === 0}}" class="empty-state">
+    <view class="empty-icon">👨‍👩‍👧‍👦</view>
+    <text>暂无家庭成员</text>
+  </view>
+</view>

@@ -1,0 +1,103 @@
+/* 页面容器 */
+.container {
+  padding: 30rpx 40rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 表单项容器 */
+.form-item {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 表单标签 */
+.label {
+  width: 180rpx;
+  font-size: 32rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+/* 输入框样式 */
+.input {
+  flex: 1;
+  font-size: 32rpx;
+  color: #666666;
+  padding: 8rpx 0;
+  border: none;
+  outline: none;
+}
+
+/* 选择器样式 */
+.picker {
+  flex: 1;
+  font-size: 32rpx;
+  color: #666666;
+  text-align: right;
+  padding: 8rpx 0;
+}
+
+/* 生成按钮基础样式 */
+.generate-btn {
+  width: 100%;
+  height: 90rpx;
+  line-height: 90rpx;
+  text-align: center;
+  border-radius: 45rpx;
+  font-size: 34rpx;
+  font-weight: 500;
+  margin-top: 40rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 按钮可用状态 */
+.generate-btn.active {
+  background-color: #1677ff;
+  color: #ffffff;
+}
+
+/* 按钮禁用状态 */
+.generate-btn.disabled {
+  background-color: #e5e5e5;
+  color: #999999;
+}
+
+/* 批量生成按钮样式 */
+.batch-btn {
+  width: 100%;
+  height: 90rpx;
+  line-height: 90rpx;
+  text-align: center;
+  border-radius: 45rpx;
+  font-size: 34rpx;
+  font-weight: 500;
+  background-color: #ffffff;
+  color: #1677ff;
+  border: 2rpx solid #1677ff;
+}
+
+/* 适配小屏手机 */
+@media (max-width: 375px) {
+  .form-item {
+    padding: 20rpx 24rpx;
+  }
+  .label {
+    width: 160rpx;
+    font-size: 30rpx;
+  }
+  .input, .picker {
+    font-size: 30rpx;
+  }
+  .generate-btn, .batch-btn {
+    height: 80rpx;
+    line-height: 80rpx;
+    font-size: 32rpx;
+  }
+}

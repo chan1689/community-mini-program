@@ -1,0 +1,67 @@
+<view class="container">
+
+<!-- 🔍 搜索栏（和报修页完全一样） -->
+<view class="search-box">
+  <input 
+    class="search-input" 
+    placeholder="搜索标题/内容/投诉人" 
+    value="{{searchKeyword}}"
+    bindinput="onSearchInput"
+  />
+  <view 
+    class="search-clear" 
+    wx:if="{{searchKeyword}}"
+    bindtap="clearSearch"
+  >×</view>
+</view>
+
+<!-- 空状态（改成过滤后的列表判断） -->
+<view wx:if="{{filteredList.length === 0}}" class="empty-tip">
+  {{searchKeyword ? '未找到相关投诉' : '暂无投诉记录'}}
+</view>
+
+<!-- 列表（循环 filteredList） -->
+<block wx:else>
+  <block wx:for="{{filteredList}}" wx:key="id">
+    <view class="card">
+      <view class="header">
+        <text class="title">投诉标题：{{item.title}}</text>
+      </view>
+      <text class="content">投诉内容：{{item.content}}</text>
+      <view class="footer">
+        <view class="info-row">
+          <text>投诉人：</text>
+          <text>{{item.username}}</text>
+        </view>
+        <view class="info-row">
+          <text>提交时间：</text>
+          <text>{{item.create_time}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.phone}}">
+          <text>联系电话：</text>
+          <text class="phone" bindtap="callOwner" data-phone="{{item.phone}}">
+            {{item.phone}} 👉 点击拨号
+          </text>
+        </view>
+        <view class="status-group">
+          <text class="status-label">当前状态：</text>
+          <picker mode="selector" range="{{statusOptions}}" range-key="name" 
+                  value="{{item.status}}" bindchange="changeStatus" data-id="{{item.id}}">
+            <view class="status {{item.status === 0 ? 'pending' : 'done'}}">
+              {{item.status === 0 ? '待处理' : '已处理'}}
+            </view>
+          </picker>
+        </view>
+      </view>
+      <view class="action-btns">
+        <button class="detail-btn" bindtap="gotoHandle" data-item="{{item}}">
+          查看详情
+        </button>
+        <button class="call-btn" bindtap="callOwner" data-phone="{{item.phone}}" wx:if="{{item.phone}}">
+          联系业主
+        </button>
+      </view>
+    </view>
+  </block>
+</block>
+</view>

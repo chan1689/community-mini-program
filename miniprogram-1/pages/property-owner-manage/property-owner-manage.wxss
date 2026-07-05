@@ -1,0 +1,445 @@
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.header {
+  margin-bottom: 20rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 业主列表 */
+.owner-list {
+  margin-bottom: 20rpx;
+}
+
+.owner-item {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.owner-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.owner-address {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.owner-tag {
+  font-size: 22rpx;
+  color: #fff;
+  background: linear-gradient(90deg, #e74c3c, #c0392b); /* 渐变红，更醒目 */
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(231, 76, 60, 0.3); /* 加阴影，突出层级 */
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+/* 标签小装饰（可选，增加质感） */
+.owner-tag::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16rpx;
+  height: 16rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(30%, -30%);
+}
+
+/* 无待缴账单时的默认标签（可选） */
+.owner-tag-empty {
+  font-size: 22rpx;
+  color: #999;
+  background: #f5f5f5;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+/* 表单列表 */
+.form-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  margin-bottom: 40rpx;
+}
+
+/* 表单项 */
+.form-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+/* 标签 */
+.form-label {
+  width: 120rpx;
+  font-size: 28rpx;
+  color: #666;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* 输入框 */
+.form-input {
+  flex: 1;
+  padding: 20rpx 24rpx;
+  background: #f7f8fa;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: #333;
+  border: 1rpx solid #e5e6eb;
+}
+
+.form-input:focus {
+  border-color: #07C160;
+  background: #fff;
+}
+
+/* 按钮组 */
+.form-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn-cancel, .btn-save, .btn-close {
+  padding: 20rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+.btn-cancel {
+  flex: 1;
+  background: #ddd;
+  color: #666;
+}
+
+.btn-save {
+  flex: 1;
+  background: #2f4154;
+  color: #fff;
+}
+
+.btn-close {
+  width: 100%;
+  background: #2f4154;
+  color: #fff;
+  margin-top: 20rpx;
+}
+
+.search-bar {
+  display: flex;
+  gap: 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.search-input {
+  flex: 1;
+  padding: 20rpx;
+  background: white;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+.btn-search {
+  padding: 20rpx 30rpx;
+  background: #2c3e50;
+  color: white;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.filter-item {
+  padding: 15rpx 20rpx;
+  background: white;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+}
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30rpx;
+  margin-top: 30rpx;
+}
+
+.btn-page {
+  padding: 15rpx 25rpx;
+  background: white;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+}
+
+.btn-page[disabled] {
+  background: #e0e0e0;
+  color: #999;
+}
+
+/* 遮罩层 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+/* 弹窗容器：最大化宽度，给内容足够空间 */
+.modal-content {
+  width: 96%; /* 弹窗占屏幕96%宽度 */
+  max-width: 800rpx; /* 最大宽度拉到800rpx */
+  max-height: 85vh;
+  background: #fff;
+  border-radius: 20rpx;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 固定头部 */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+.btn-edit {
+  background: #3498db;
+  color: #fff;
+  font-size: 26rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 8rpx;
+}
+
+/* 可滚动内容区：最小化左右边距 */
+.modal-scroll {
+  flex: 1;
+  padding: 30rpx 15rpx;
+  overflow-y: auto;
+  overflow-x: hidden; /* 关键：禁止横向滚动，强制内容在宽度内 */
+  width: 100%; /* 强制占满弹窗宽度，不允许超出 */
+  box-sizing: border-box; /* 包含padding在内的总宽度计算 */
+}
+
+/* 区块标题 */
+.detail-section {
+  margin-bottom: 30rpx;
+}
+.section-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+/* 基础信息项 */
+.detail-item {
+  margin-bottom: 15rpx;
+  font-size: 28rpx;
+}
+.label {
+  color: #666;
+}
+.value {
+  color: #333;
+}
+
+/* 账单记录项：强制三列布局，状态文字最小宽度100rpx */
+.bill-item {
+  display: flex;
+  align-items: center;
+  padding: 15rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+  width: 100%;
+  box-sizing: border-box;
+}
+.bill-type {
+  font-size: 28rpx;
+  color: #333;
+  flex: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.bill-amount {
+  font-size: 28rpx;
+  color: #e74c3c;
+  font-weight: 500;
+  flex: 2;
+  text-align: center;
+  min-width: 0;
+}
+.bill-status {
+  font-size: 26rpx;
+  flex: 0 0 200rpx; /* 固定100rpx宽度，不允许压缩 */
+  text-align: right;
+  white-space: nowrap; /* 强制不换行 */
+}
+
+/* 报修记录项：状态文字固定最小宽度120rpx */
+.repair-item {
+  display: flex;
+  align-items: center;
+  padding: 15rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+  width: 100%;
+}
+.repair-type {
+  font-size: 28rpx;
+  color: #333;
+  flex: 4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.repair-status {
+  font-size: 26rpx;
+  color: #2ecc71;
+  flex: 0 0 120rpx; /* 固定120rpx宽度，保证“已完成”完整显示 */
+  text-align: right;
+  white-space: nowrap; /* 强制不换行 */
+}
+
+/* 空状态 */
+.empty {
+  text-align: center;
+  padding: 40rpx 0;
+  color: #999;
+  font-size: 26rpx;
+}
+
+/* 固定底部：关闭按钮 */
+.modal-footer {
+  padding: 20rpx 30rpx;
+  border-top: 1rpx solid #eee;
+}
+.btn-close {
+  width: 100%;
+  background: #34495e;
+  color: #fff;
+  font-size: 28rpx;
+  padding: 24rpx 0;
+  border-radius: 12rpx;
+}
+
+/* 编辑弹窗专用样式 */
+.edit-modal {
+  width: 90%;
+  max-width: 680rpx;
+  max-height: 70vh;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 弹窗标题 */
+.edit-modal .modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  padding: 40rpx 30rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+/* 表单列表 */
+.edit-modal .form-list {
+  flex: 1;
+  padding: 30rpx;
+  overflow-y: auto;
+}
+
+/* 表单项 */
+.edit-modal .form-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+/* 表单标签 */
+.edit-modal .form-label {
+  width: 120rpx;
+  font-size: 28rpx;
+  color: #666;
+  flex-shrink: 0;
+}
+
+/* 表单输入框 */
+.edit-modal .form-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  padding: 20rpx;
+  background: #f8f9fa;
+  border-radius: 10rpx;
+  border: 1rpx solid #e9ecef;
+}
+
+/* 按钮组 */
+.edit-modal .form-actions {
+  display: flex;
+  padding: 20rpx 30rpx 30rpx;
+  gap: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+/* 按钮通用 */
+.edit-modal .btn {
+  flex: 1;
+  font-size: 28rpx;
+  padding: 24rpx 0;
+  border-radius: 12rpx;
+  border: none;
+}
+
+/* 取消按钮 */
+.edit-modal .btn-cancel {
+  background: #f1f3f5;
+  color: #666;
+}
+
+/* 保存按钮 */
+.edit-modal .btn-save {
+  background: #34495e;
+  color: #fff;
+}

@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="card">
+    <view class="info-row">
+      <text>投诉标题：</text>
+      <text>{{complaint.title}}</text>
+    </view>
+    <view class="info-row">
+      <text>投诉人：</text>
+      <text>{{complaint.username}}</text>
+    </view>
+    <view class="info-row">
+      <text>联系电话：</text>
+      <text>{{complaint.phone}}</text>
+    </view>
+    <view class="info-row">
+      <text>提交时间：</text>
+      <text>{{complaint.create_time}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="label">投诉内容：</text>
+    <text class="content">{{complaint.content}}</text>
+  </view>
+
+  <view class="card">
+    <text class="label">处理备注：</text>
+    <textarea
+      value="{{handleRemark}}"
+      bindinput="onRemarkInput"
+      placeholder="请输入处理结果"
+    />
+  </view>
+
+  <button class="submit-btn" bindtap="onSubmit">确认处理</button>
+</view>

@@ -1,0 +1,38 @@
+<view class="container">
+
+<!-- 物业：发布按钮 -->
+<view wx:if="{{isProperty}}" class="btn-manage" bindtap="gotoPropertyNotice">
+  公告管理
+</view>
+
+<!-- 搜索栏 -->
+<view class="search-box">
+  <input 
+    class="search-input" 
+    placeholder="搜索公告标题或内容"
+    value="{{searchKeyword}}"
+    bindinput="onSearchInput"
+  />
+  <view 
+    class="search-clear" 
+    wx:if="{{searchKeyword}}"
+    bindtap="clearSearch"
+  >
+    ×
+  </view>
+</view>
+
+<!-- 公告列表 -->
+<view wx:if="{{filteredList.length === 0}}" class="empty">
+  暂无公告
+</view>
+
+<block wx:for="{{filteredList}}" wx:key="id">
+  <view class="card" bindtap="gotoDetail" data-item="{{item}}">
+    <view class="card-title">{{item.title}}</view>
+    <view class="card-time">{{item.create_time}}</view>
+    <view class="card-content">{{item.content}}</view>
+  </view>
+</block>
+
+</view>

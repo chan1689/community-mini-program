@@ -1,0 +1,204 @@
+.page-container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.page-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30rpx;
+}
+
+/* 整体概况卡片 */
+.overview-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.overview-item {
+  flex: 1;
+  min-width: 150rpx;
+  background: white;
+  border-radius: 12rpx;
+  padding: 25rpx;
+  text-align: center;
+}
+
+.overview-item .num {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 10rpx;
+}
+
+.overview-item .label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 图表通用样式 */
+.chart-section {
+  background: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #2c3e50;
+  margin-bottom: 20rpx;
+  padding-bottom: 10rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+/* 状态分布（模拟饼图） */
+.pie-chart {
+  display: flex;
+  height: 80rpx;
+  border-radius: 40rpx;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+/* 新增：空数据提示 */
+.pie-empty {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 每个状态的色块（无文字，仅占宽度） */
+.pie-segment {
+  height: 100%;
+}
+/* 已完成 - 绿色 */
+.pie-segment.completed {
+  background-color: #4cd964;
+}
+/* 处理中 - 蓝色 */
+.pie-segment.processing {
+  background-color: #007aff;
+}
+/* 待处理 - 橙色 */
+.pie-segment.pending {
+  background-color: #ff9500;
+}
+
+.pie-label {
+  font-size: 24rpx;
+  color: white;
+  font-weight: 500;
+}
+
+/* 月度趋势图 */
+.trend-chart {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 300rpx;
+  padding-bottom: 20rpx;
+}
+
+.trend-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 60rpx;
+}
+
+.trend-month {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.trend-bar {
+  width: 40rpx;
+  border-radius: 8rpx;
+  margin-bottom: 10rpx;
+}
+
+.trend-count {
+  font-size: 24rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 报修类型分布 */
+.type-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.type-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.type-name {
+  width: 120rpx;
+  font-size: 26rpx;
+  color: #666;
+  text-align: right;
+}
+
+.type-bar {
+  flex: 1;
+  height: 40rpx;
+  border-radius: 20rpx;
+}
+
+.type-count {
+  width: 80rpx;
+  font-size: 26rpx;
+  color: #333;
+  text-align: center;
+}
+
+/* 状态-颜色说明栏 */
+.status-legend {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: 15rpx;
+  padding-left: 10rpx;
+}
+/* 单个说明项 */
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin-right: 30rpx;
+}
+/* 颜色小块 */
+.legend-color {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 4rpx;
+  margin-right: 8rpx;
+}
+/* 说明文字 */
+.legend-text {
+  font-size: 24rpx;
+  color: #666;
+}
+/* 各状态颜色（和分布图一致） */
+.legend-color.completed {
+  background: #4cd964;
+}
+.legend-color.processing {
+  background: #007aff;
+}
+.legend-color.pending {
+  background: #ff9500;
+}

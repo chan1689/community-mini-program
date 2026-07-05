@@ -1,0 +1,139 @@
+<view class="container">
+  <!-- 工单基本信息 -->
+  <view class="card">
+    <view class="info-row">
+      <text>工单标题：</text>
+      <text>{{repair.title}}</text>
+    </view>
+    <view class="info-row">
+      <text>提交人：</text>
+      <text>{{repair.username}}</text>
+    </view>
+    <view class="info-row">
+      <text>联系电话：</text>
+      <text>{{repair.phone}}</text>
+    </view>
+    <view class="info-row">
+      <text>提交时间：</text>
+      <text>{{repair.create_time}}</text>
+    </view>
+    <view class="info-row">
+      <text>当前状态：</text>
+      <!-- 移除动态类名，仅保留 status 基础类 -->
+      <text class="status">{{repair.status}}</text>
+    </view>
+  </view>
+
+  <!-- 报修内容 -->
+  <view class="card">
+    <view class="info-row">
+      <text>报修内容：</text>
+    </view>
+    <view style="color:#333; font-size:26rpx; line-height:1.6; margin-top:10rpx;">
+      {{repair.content}}
+    </view>
+  </view>
+  <view class="image-section" wx:if="{{repair.images && repair.images.length > 0}}">
+      <text class="section-title">报修图片：</text>
+      <view class="image-list">
+        <view 
+          class="image-item" 
+          wx:for="{{repair.images}}" 
+          wx:key="index"
+          bindtap="previewImage" 
+          data-url="{{item}}"
+          data-type="repair"
+        >
+          <image src="{{item}}" mode="aspectFill" class="preview-img" />
+        </view>
+      </view>
+    </view>
+  <!-- 在 WXML 中添加状态选择器 -->
+  <view class="card" >
+    <view class="info-row">
+      <text>处理状态：</text>
+    </view>
+    <picker 
+      mode="selector" 
+      range="{{statusOptions}}" 
+      value="{{statusIndex}}" 
+      bindchange="onStatusChange"
+      style="padding: 10rpx; font-size: 28rpx;"
+    >
+      <view>
+        {{statusOptions[statusIndex]}}
+      </view>
+    </picker>
+  </view>
+  <!-- 已提交的处理结果图片（只读展示） -->
+  <view class="card" wx:if="{{true}}">
+    <view class="info-row">
+      <text>处理结果图片：</text>
+    </view>
+    <view class="image-list">
+      <view 
+        class="image-item" 
+        wx:for="{{repair.handle_images}}" 
+        wx:key="index"
+        bindtap="previewImage" 
+        data-url="{{item}}"
+        data-type="handle"
+      >
+        <image src="{{item}}" mode="aspectFill" class="preview-img" />
+      </view>
+    </view>
+  </view>
+  <!-- 提交后显示备注 -->
+  <view class="card" wx:if="{{repair.handle_remark}}">
+    <view class="info-row">
+      <text>处理备注（已提交）：</text>
+    </view>
+    <view class="remark-display">
+      {{repair.handle_remark}}
+    </view>
+  </view>
+
+  <!-- 未处理时显示：上传处理结果图片 + 处理备注输入框 + 确认按钮 -->
+  <view class="card" wx:if="{{!repair.handle_remark}}">
+    <view class="info-row">
+      <text>上传处理结果图片：</text>
+    </view>
+    <view class="image-upload">
+      <view class="upload-item" bindtap="chooseHandleImage">
+        <text>+</text>
+      </view>
+      <view 
+      class="image-item" 
+      wx:for="{{handleImages}}" 
+      wx:key="index" 
+      bindtap="previewImage"
+      data-url="{{item}}"
+      data-type="handle"
+      >
+        <image src="{{item}}" mode="aspectFill" class="preview-img" />
+        <view class="delete-btn" bindtap="deleteHandleImage" data-index="{{index}}">×</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 处理备注 -->
+  <view class="card" wx:if="{{repair.status !== '已完成'}}">
+    <view class="handle-remark">
+      <text>处理备注：</text>
+      <textarea 
+        placeholder="请输入处理备注" 
+        value="{{handleRemark}}" 
+        bindinput="onRemarkInput"
+      ></textarea>
+    </view>
+  </view>
+
+  <!-- 处理按钮 -->
+  <button 
+    class="btn" 
+    bindtap="confirmHandle"
+    disabled="{{!handleRemark}}"
+  >
+    确认处理
+  </button>
+</view>

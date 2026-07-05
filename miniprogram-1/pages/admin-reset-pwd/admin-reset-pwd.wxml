@@ -1,0 +1,20 @@
+<!-- pages/admin-reset-pwd/admin-reset-pwd.wxml -->
+<view class="container">
+  <view class="title">物业后台 - 重置业主密码</view>
+
+  <view class="form-item">
+    <text class="label">业主手机号</text>
+    <input class="input" placeholder="请输入要重置密码的业主手机号" value="{{ownerPhone}}" bindinput="onOwnerPhoneInput" />
+  </view>
+
+  <view class="form-item">
+    <text class="label">新密码</text>
+    <input class="input" placeholder="请设置新密码（6位以上）" password value="{{newPassword}}" bindinput="onNewPwdInput" />
+  </view>
+
+  <button class="submit-btn" bindtap="submitReset">确认重置</button>
+
+  <view class="warning">
+    <text>⚠️ 请在核实业主身份后再执行重置操作，并将新密码妥善告知业主。</text>
+  </view>
+</view>

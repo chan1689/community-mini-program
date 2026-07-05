@@ -1,0 +1,74 @@
+<view class="container">
+  <view class="tab-bar flex" style="border-bottom:1px solid #e5e5e5;">
+    <view class="tab-item {{activeTab===0?'active':''}}" bindtap="switchTab" data-index="0">
+      提交报修
+    </view>
+    <view class="tab-item {{activeTab===1?'active':''}}" bindtap="switchTab" data-index="1">
+      我的记录
+    </view>
+  </view>
+
+  <view class="tab-content">
+    <!-- 提交报修 -->
+    <view wx:if="{{activeTab===0}}">
+      <view class="input">
+        <input placeholder="报修标题（如：水管漏水）" bindinput="onTitleInput" value="{{title}}" />
+      </view>
+      <view class="input" style="height:200rpx;">
+        <textarea placeholder="故障详情（位置、情况）" bindinput="onContentInput" value="{{content}}" />
+      </view>
+      <view class="image-section">
+        <text class="section-title">上传图片（最多3张）</text>
+        <view class="image-list">
+          <view 
+            class="image-item" 
+            wx:for="{{imageList}}" 
+            wx:key="index"
+          >
+            <image src="{{item}}" 
+            mode="aspectFill" 
+            class="preview-img"             bindtap="previewImage" 
+            data-url="{{item}}"/>
+            
+            <view class="del-btn" bindtap="deleteImage" data-index="{{index}}">×</view>
+          </view>
+          <view 
+            class="upload-btn" 
+            wx:if="{{imageList.length < 3}}"
+            bindtap="chooseImage"
+          >
+            <text class="add-icon">+</text>
+          </view>
+        </view>
+      </view>
+      <view class="input">
+        <input placeholder="联系电话" type="number" bindinput="onPhoneInput" value="{{phone}}" />
+      </view>
+      <view class="btn" bindtap="onSubmit">提交报修</view>
+    </view>
+
+    <!-- 我的记录 -->
+    <view wx:if="{{activeTab===1}}">
+      <view wx:if="{{list.length===0}}" class="empty-tip" style="padding:100rpx 0;text-align:center;color:#999;">
+        暂无报修记录
+      </view>
+      <view wx:else>
+        <block wx:for="{{list}}" wx:key="id">
+          <view class="card" bindtap="gotoDetail" data-id="{{item.id}}">
+            <view style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10rpx;">
+              <text style="font-weight:bold;">{{item.title}}</text>
+              <text class="status {{item.status==='已完成'?'success':item.status==='处理中'?'processing':'pending'}}">
+                {{item.status}}
+              </text>
+            </view>
+            <text style="color:#666;display:block;margin-bottom:10rpx;">{{item.content}}</text>
+            <view wx:if="{{item.images && item.images.length > 0}}" style="margin-bottom:10rpx;">
+            <image src="{{item.images[0]}}" mode="aspectFill" style="width:100rpx;height:100rpx;border-radius:8rpx;" />
+            </view>
+            <text style="color:#999;font-size:24rpx;">提交时间：{{item.create_time}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+</view>

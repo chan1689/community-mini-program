@@ -1,0 +1,93 @@
+<view class="page-container">
+  <!-- 页面标题 -->
+  <view class="page-title">系统基础设置</view>
+
+  <!-- 1. 系统基础信息 -->
+  <view class="config-section">
+    <view class="section-title">系统基础信息</view>
+    <view class="form-item">
+      <label class="form-label">系统名称：</label>
+      <input 
+        class="form-input" 
+        value="{{sysInfo.name}}" 
+        bindinput="onSysNameInput"
+        placeholder="请输入系统名称"
+      />
+    </view>
+    <view class="form-item">
+      <label class="form-label">版本号：</label>
+      <input 
+        class="form-input" 
+        value="{{sysInfo.version}}" 
+        bindinput="onSysVersionInput"
+        placeholder="请输入版本号"
+      />
+    </view>
+    <view class="form-item">
+      <label class="form-label">版权声明：</label>
+      <input 
+        class="form-input" 
+        value="{{sysInfo.copyright}}" 
+        bindinput="onSysCopyrightInput"
+        placeholder="请输入版权声明"
+      />
+    </view>
+    <view class="form-item">
+      <label class="form-label">客服电话：</label>
+      <input 
+        class="form-input" 
+        value="{{sysInfo.service_phone}}" 
+        bindinput="onSysPhoneInput"
+        placeholder="请输入客服电话"
+      />
+    </view>
+  </view>
+
+  <!-- 2. 全局参数配置 -->
+  <view class="config-section">
+    <view class="section-title">全局参数配置</view>
+    <view class="form-item">
+      <label class="form-label">默认分页条数：</label>
+      <input 
+        class="form-input" 
+        type="number"
+        value="{{globalConfig.page_size}}" 
+        bindinput="onPageSizeInput"
+        placeholder="请输入数字"
+      />
+    </view>
+    <view class="form-item">
+      <label class="form-label">开启公告推送：</label>
+      <switch 
+        checked="{{globalConfig.notice_push === 1}}" 
+        bindchange="onNoticePushChange"
+      />
+    </view><view class="form-item">
+      <text>免费停车时长（分钟）：</text>
+      <input 
+        type="number" 
+        value="{{globalConfig.free_minutes}}" 
+        bindinput="onFreeMinutesChange"
+      />
+    </view>
+    <view class="form-item">
+      <text>每小时费用（元）：</text>
+      <input 
+        type="digit" 
+        value="{{globalConfig.fee_per_hour}}" 
+        bindinput="onFeePerHourChange"
+      />
+    </view>
+    <view class="form-item">
+      <text>单日封顶费用（元）：</text>
+      <input 
+        type="digit" 
+        value="{{globalConfig.daily_max_fee}}" 
+        bindinput="onDailyMaxFeeChange"
+      />
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <button class="btn-save" bindtap="saveConfig">保存所有配置</button>
+</view>

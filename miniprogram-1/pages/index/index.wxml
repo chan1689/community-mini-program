@@ -1,0 +1,81 @@
+<view class="container">
+  <!-- 公告栏 -->
+  <view class="card">
+    <view style="color: #666; line-height: 1.6;">
+      欢迎使用小区管理系统，如有问题请联系物业中心，联系电话：18934115970
+    </view>
+  </view>
+  <swiper indicator-dots autoplay interval="3000" circular style="height: 500rpx; border-radius: 12rpx; margin-bottom: 20rpx;">
+    <swiper-item>
+      <image src="/images/banner1.jpg" mode="widthFix" style="width: 100%; height: 100%;" />
+    </swiper-item>
+    <swiper-item>
+      <image src="/images/banner2.jpg" mode="widthFix" style="width: 100%; height: 100%;" />
+    </swiper-item>
+    <swiper-item>
+      <image src="/images/banner3.jpg" mode="widthFix" style="width: 100%; height: 100%;" />
+    </swiper-item>
+  </swiper>
+  <!-- 功能入口 -->
+  <view class="card">
+    <view style="font-size: 32rpx; font-weight: bold; margin-bottom: 20rpx;">功能中心</view>
+    <view class="flex" style="justify-content: space-between;">
+      <!-- 业主功能 -->
+      <block wx:if="{{!isProperty}}">
+        <view class="func-item" bindtap="gotoRepair">
+          <text>报修服务</text>
+        </view>
+        <view class="func-item" bindtap="gotoNotice">
+          <text>小区公告</text>
+        </view>
+        <view class="func-item" bindtap="gotoComplaint">
+          <text>投诉建议</text>
+        </view>
+        <view class="func-item" bindtap="gotoPayments">
+          <text>我的缴费</text>
+        </view>
+        <view class="func-item" bindtap="gotoVehicle">
+          <text>我的车辆</text>
+        </view>
+      </block>
+
+      <!-- 物业功能 -->
+      <block wx:else>
+        <view class="func-item" bindtap="gotoPropertyNotice">
+          <text>公告管理</text>
+        </view>
+        <view class="func-item" bindtap="gotoRepairHandle">
+          <text>报修管理</text>
+        </view>
+        <view class="func-item" bindtap="gotoPropertyComplaint">
+          <text>投诉管理</text>
+        </view>
+        <view class="func-item" bindtap="gotoGeneratebills">
+          <text>生成账单</text>
+        </view>
+        <view class="func-item" bindtap="gotoAdResetPwd">
+          <text>重置密码</text>
+        </view>
+        <view class="func-item" bindtap="gotoVehicleManage">
+          <text>车辆管理</text>
+        </view>
+        <view class="func-item" bindtap="gotoVehicleCheck">
+          <text>车辆审核</text>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>
+<!-- 新增：完善个人信息弹窗 -->
+<view class="complete-info-modal" wx:if="{{showCompleteInfoModal}}">
+  <view class="complete-info-content">
+    <view class="complete-info-title">完善个人信息</view>
+    <view class="complete-info-desc">
+      为了更好地使用服务，请您完善个人信息~
+    </view>
+    <view class="complete-info-buttons">
+      <button class="complete-info-btn btn-cancel" bindtap="closeCompleteInfoModal">稍后完善</button>
+      <button class="complete-info-btn btn-confirm" bindtap="gotoMyInfoPage">立即完善</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "报修申请",
+  "usingComponents": {},
+  "enablePullDownRefresh": true, 
+  "backgroundTextStyle": "dark",
+  "onReachBottomDistance": 50    
+}

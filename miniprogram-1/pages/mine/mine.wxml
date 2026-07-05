@@ -1,0 +1,47 @@
+<view class="container">
+  <!-- 个人中心顶部信息区域 -->
+  <view class="user-info-header">
+    <!-- 头像区域 -->
+    <button 
+      open-type="chooseAvatar" 
+      bindchooseavatar="onChooseAvatar" 
+      class="avatar-wrapper"
+    >
+      <image
+        class="user-avatar"
+        src="{{userInfo.avatar || '/images/default-avatar.png'}}"
+        mode="aspectFill"
+      ></image>
+    </button>
+
+    <!-- 用户信息 -->
+    <view class="user-info">
+      <view class="user-name">{{userInfo.nickname || '未设置昵称'}}</view>
+      <view class="user-address">{{userInfo.building || ''}}/{{userInfo.room || ''}}</view>
+      <view class="user-role">{{userInfo.role === 'owner' ? '业主' : userInfo.role === 'property' ? '物业' : '管理员'}}</view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-list">
+    <view class="menu-item" bindtap="goToMyInfo">
+      <text>我的信息</text>
+      <text class="arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToMyFamily">
+      <text>我的家庭</text>
+      <text class="arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToMyComplaint">
+      <text>我的缴费</text>
+      <text class="arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToCommunityView">
+      <text>我的小区</text>
+      <text class="arrow">></text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <button class="logout-btn" bindtap="onLogout">退出登录</button>
+</view>

@@ -1,0 +1,68 @@
+<view class="container">
+  <!-- tab切换 -->
+  <view class="tab-box">
+    <view 
+      class="tab-item {{activeTab === 'enter' ? 'active' : ''}}" 
+      bindtap="onTabChange" 
+      data-tab="enter"
+    >车辆入场</view>
+    <view 
+      class="tab-item {{activeTab === 'exit' ? 'active' : ''}}" 
+      bindtap="onTabChange" 
+      data-tab="exit"
+    >车辆离场</view>
+  </view>
+
+  <!-- 入场录入表单 -->
+  <view wx:if="{{activeTab === 'enter'}}" class="form-box">
+    <view class="form-item">
+      <text class="label">车牌号</text>
+      <input 
+        class="input" 
+        placeholder="请输入车牌号" 
+        value="{{carNumber}}"
+        bindinput="onCarNumberInput"
+      />
+    </view>
+    <view class="form-item">
+      <text class="label">入场时间</text>
+      <picker 
+        mode="datetime" 
+        value="{{enterTime}}" 
+        bindchange="onEnterTimeChange"
+      >
+        <view class="picker-text">{{enterTime}}</view>
+      </picker>
+    </view>
+    <button class="submit-btn" bindtap="submitEnter">确认录入入场</button>
+  </view>
+
+  <!-- 离场录入表单 -->
+  <view wx:if="{{activeTab === 'exit'}}" class="form-box">
+    <view class="form-item">
+      <text class="label">车牌号</text>
+      <input 
+        class="input" 
+        placeholder="请输入车牌号" 
+        value="{{carNumber}}"
+        bindinput="onCarNumberInput"
+      />
+    </view>
+    <view class="form-item">
+      <text class="label">离场时间</text>
+      <picker 
+        mode="datetime" 
+        value="{{exitTime}}" 
+        bindchange="onExitTimeChange"
+      >
+        <view class="picker-text">{{exitTime}}</view>
+      </picker>
+    </view>
+    <button class="submit-btn" bindtap="submitExit">确认录入离场</button>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="tip">
+    <text>提示：录入离场信息后，系统会自动计算停车时长和费用</text>
+  </view>
+</view>

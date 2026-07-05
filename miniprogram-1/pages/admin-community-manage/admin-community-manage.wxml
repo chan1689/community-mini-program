@@ -1,0 +1,40 @@
+<view class="page-container">
+  <view class="page-title">小区信息管理</view>
+  
+  <!-- 小区信息表单 -->
+  <form bindsubmit="formSubmit">
+    <view class="form-item">
+      <label class="form-label">小区名称：</label>
+      <input name="name" value="{{communityInfo.name}}" placeholder="请输入小区名称" class="form-input" />
+    </view>
+    
+    <view class="form-item">
+      <label class="form-label">小区地址：</label>
+      <input name="address" value="{{communityInfo.address}}" placeholder="请输入小区地址" class="form-input" />
+    </view>
+    
+    <view class="form-item">
+      <label class="form-label">联系电话：</label>
+      <input name="phone" value="{{communityInfo.phone}}" placeholder="请输入物业联系电话" class="form-input" />
+    </view>
+    
+    <view class="form-item">
+      <label class="form-label">物业公司：</label>
+      <input name="property_company" value="{{communityInfo.property_company}}" placeholder="请输入物业公司名称" class="form-input" />
+    </view>
+    
+    <view class="form-item">
+      <label class="form-label">成立时间：</label>
+      <picker mode="date" value="{{communityInfo.establish_time}}" bindchange="onDateChange">
+        <view class="form-input">{{communityInfo.establish_time || '请选择成立时间'}}</view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <label class="form-label">小区简介：</label>
+      <textarea name="description" value="{{communityInfo.description}}" placeholder="请输入小区简介" class="form-textarea" />
+    </view>
+    
+    <button form-type="submit" class="btn-submit">保存修改</button>
+  </form>
+</view>

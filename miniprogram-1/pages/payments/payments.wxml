@@ -1,0 +1,58 @@
+<view class="container">
+  <!-- 新增：家庭信息卡片 -->
+  <view class="family-card">
+    <view class="family-title">
+      <text>家庭信息</text>
+      <text class="building-no">{{buildingGroup.buildingNo}}</text>
+    </view>
+    <view class="family-info">
+      <view>家庭成员数：{{buildingGroup.memberCount}} 人</view>
+      <view class="member-list">
+        <text wx:for="{{buildingGroup.memberList}}" wx:key="id">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 顶部切换标签栏 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">
+      待缴账单
+    </view>
+    <view class="tab-item {{activeTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1">
+      已缴账单
+    </view>
+  </view>
+
+  <!-- 待缴账单区域 -->
+  <view class="bill-section" wx:if="{{activeTab === 0}}">
+    <view wx:for="{{pendingBills}}" wx:key="id" class="bill-item">
+      <view class="bill-info">
+        <view class="bill-type">{{item.type}}</view>
+        <view class="bill-period">{{item.periodText}}</view>
+        <view class="bill-tip">（该楼栋所有成员共用此账单，缴费后全家生效）</view>
+      </view>
+      <view class="bill-amount">¥{{item.amount}}</view>
+      <button bindtap="payBill" data-bill-id="{{item.id}}" class="pay-btn">立即支付</button>
+    </view>
+    <view class="empty-tip" wx:if="{{pendingBills.length === 0}}">
+      暂无待缴账单
+    </view>
+  </view>
+
+  <!-- 已缴账单区域 -->
+  <view class="bill-section" wx:if="{{activeTab === 1}}">
+    <view wx:for="{{paidBills}}" wx:key="id" class="bill-item paid">
+      <view class="bill-info">
+        <view class="bill-type">{{item.type}}</view>
+        <view class="bill-period">账单周期：{{item.period}}</view>
+        <view class="bill-pay-time">缴费时间：{{item.payTime}}</view>
+        <view class="bill-payer">缴费人：{{item.payer}}</view>
+      </view>
+      <view class="bill-amount">¥{{item.amount}}</view>
+      <view class="bill-status">已支付</view>
+    </view>
+    <view class="empty-tip" wx:if="{{paidBills.length === 0}}">
+      暂无已缴账单
+    </view>
+  </view>
+</view>

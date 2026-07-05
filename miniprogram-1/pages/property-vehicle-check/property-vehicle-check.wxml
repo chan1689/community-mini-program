@@ -1,0 +1,55 @@
+<view class="container">
+  <!-- 筛选tab -->
+  <view class="tab-box">
+    <view 
+      class="tab-item {{currentStatus === '' ? 'active' : ''}}" 
+      bindtap="onStatusChange" 
+      data-status=""
+    >全部</view>
+    <view 
+      class="tab-item {{currentStatus === '0' ? 'active' : ''}}" 
+      bindtap="onStatusChange" 
+      data-status="0"
+    >待审核</view>
+    <view 
+      class="tab-item {{currentStatus === '1' ? 'active' : ''}}" 
+      bindtap="onStatusChange" 
+      data-status="1"
+    >已通过</view>
+    <view 
+      class="tab-item {{currentStatus === '2' ? 'active' : ''}}" 
+      bindtap="onStatusChange" 
+      data-status="2"
+    >已驳回</view>
+  </view>
+
+  <!-- 审核列表 -->
+  <view class="audit-list">
+    <view wx:for="{{auditList}}" wx:key="id" class="audit-item">
+      <view class="header">
+        <text class="car-number">{{item.car_number}}</text>
+        <view class="status">
+          <text wx:if="{{item.status === 0}}" class="status-pending">待审核</text>
+          <text wx:elif="{{item.status === 1}}" class="status-pass">审核通过</text>
+          <text wx:elif="{{item.status === 2}}" class="status-reject">已驳回</text>
+        </view>
+      </view>
+      <view class="owner-info">
+        <text>业主：{{item.username}}（{{item.building}}{{item.room}}）</text>
+        <text>联系电话：{{item.phone}}</text>
+      </view>
+      <view class="apply-time">申请时间：{{item.create_time}}</view>
+      <view wx:if="{{item.status === 2}}" class="reject-reason">驳回原因：{{item.reject_reason}}</view>
+      
+      <!-- 待审核的操作按钮 -->
+      <view wx:if="{{item.status === 0}}" class="action-box">
+        <button class="reject-btn" bindtap="rejectAudit" data-id="{{item.id}}">驳回</button>
+        <button class="pass-btn" bindtap="passAudit" data-id="{{item.id}}">通过</button>
+      </view>
+    </view>
+
+    <view wx:if="{{auditList.length === 0 && !isLoading}}" class="empty">
+      <text>暂无相关记录</text>
+    </view>
+  </view>
+</view>

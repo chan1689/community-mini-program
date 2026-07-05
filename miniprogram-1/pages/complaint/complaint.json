@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "投诉建议",
+  "usingComponents": {},
+  "enablePullDownRefresh": true, 
+  "backgroundTextStyle": "dark",
+  "onReachBottomDistance": 50   
+}
